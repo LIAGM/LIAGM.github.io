@@ -161,6 +161,10 @@
                     <ul class="space-y-3">
                         <li class="flex gap-3 items-baseline text-slate-700">
                             <span class="font-mono text-sm font-bold text-slate-500 whitespace-nowrap">[2026/11]</span>
+                            <span><a href="https://liagm.github.io/CoRest/" target="_blank" rel="noopener" class="text-blue-600 hover:underline">CoRest</a> is released! Check our website for more details!</span>
+                        </li>
+                        <li class="flex gap-3 items-baseline text-slate-700">
+                            <span class="font-mono text-sm font-bold text-slate-500 whitespace-nowrap">[2026/11]</span>
                             <span><a href="https://alaya-lab.github.io/sprint3d/" target="_blank" class="text-blue-600 hover:underline">Sprint3D</a> is released! Check our website for more details!</span>
                         </li>
                         <li class="flex gap-3 items-baseline text-slate-700">
@@ -380,6 +384,22 @@
                 <div>
                     <h4 class="text-2xl font-bold text-slate-400 mb-6 border-b border-gray-100 pb-2">2026</h4>
                     <div class="space-y-6">
+                        <div class="pub-item p-5 border border-gray-100 rounded-lg bg-white hover:border-blue-100 flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-48 flex-shrink-0">
+                                <img src="image/corest_teaser.jpg" alt="CoRest paper teaser showing how same-scene reference views guide restoration of a blurred image" width="960" height="339" class="w-full h-auto rounded border border-gray-200 shadow-sm object-cover" loading="lazy">
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-lg text-slate-900 mb-2 leading-tight">CoRest: Multi-View Image Restoration with Geometric Guidance</h4>
+                                <p class="text-slate-600 mb-2 text-sm">
+                                    <strong>Yu-Ju Tsai*</strong>, Lee Hsin-Ying*, Ming-Hsuan Yang
+                                </p>
+                                <p class="text-blue-700 font-medium text-sm mb-3 italic">arXiv 2026</p>
+                                <div class="flex gap-2">
+                                    <a href="https://liagm.github.io/CoRest/" target="_blank" rel="noopener" class="text-xs px-2 py-1 border border-slate-300 rounded text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">Project Page</a>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="pub-item p-5 border border-gray-100 rounded-lg bg-white hover:border-blue-100 flex flex-col md:flex-row gap-6">
                             <div class="w-full md:w-48 flex-shrink-0">
                                 <img src="image/sprint3d_teaser.jpg" alt="Sprint3D Preview" class="w-full h-auto rounded border border-gray-200 shadow-sm object-cover">
@@ -720,6 +740,7 @@
 
         // Preserve the former selected-publication emphasis in the full list.
         const selectedPublicationTitlePrefixes = [
+            'CoRest: Multi-View Image Restoration with Geometric Guidance',
             'EditHero: A Benchmark for Long-Horizon Part-Level 3D Editing and Vibe Modeling',
             'PROWBench: Do Video Models Render What the Program Specifies?',
             'AlbumFill: Album-Guided Reasoning and Retrieval for Personalized Image Completion',

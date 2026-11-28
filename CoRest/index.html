@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CoRest restores degraded views using complementary observations of the same scene, with geometric guidance during training.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>CoRest · Multi-View Image Restoration with Geometric Guidance</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="results-data.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell topbar">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>CoRest</a>
+      <nav aria-label="Page sections">
+        <a href="#abstract">Abstract</a>
+        <a href="#video">Video</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+      <details class="project-links">
+        <summary>More Research</summary>
+        <nav aria-label="Other research projects">
+          <a href="https://liagm.github.io/CompleteMe/">CompleteMe</a>
+          <a href="https://liagm.github.io/AlbumFill/">AlbumFill</a>
+          <a href="https://liagm.github.io/Bi_Layout/">Bi Layout</a>
+          <a href="https://liagm.github.io/DAEFR/">DAEFR</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell hero" id="top" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title"><strong>CoRest</strong><span>Multi-View Image Restoration<br class="wide-break"> with Geometric Guidance</span></h1>
+        <ul class="authors" aria-label="Authors">
+          <li><a href="https://liagm.github.io/">Yu-Ju Tsai</a><sup aria-label="Equal contribution">*</sup></li>
+          <li><a href="https://shinying.github.io/">Lee Hsin-Ying</a><sup aria-label="Equal contribution">*</sup></li>
+          <li><a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a></li>
+        </ul>
+        <p class="affiliation">UC Merced</p>
+        <p class="contribution-note">* Equal contribution</p>
+        <div class="actions">
+          <a class="button primary" href="assets/corest_main.pdf">Paper <span aria-hidden="true">↗</span></a>
+          <a class="button" href="assets/corest_supp.pdf">Supplement <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#video">Watch video <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="showcase">
+        <div class="hero-media">
+          <div class="comparison" data-comparison>
+            <img src="assets/hero-corest.webp" alt="CoRest restoration of a retail display and product shelves" width="832" height="464" fetchpriority="high">
+            <img class="before" src="assets/hero-input.webp" alt="The same retail view with motion blur" width="832" height="464">
+            <span class="image-tag before-tag">Degraded input</span>
+            <span class="image-tag after-tag">CoRest</span>
+            <span class="divider" aria-hidden="true"><span>‹ &nbsp;›</span></span>
+            <input type="range" min="0" max="100" value="48" aria-label="Amount of the degraded retail image to reveal">
+          </div>
+          <aside class="references" aria-label="Illustrative views of the same scene">
+            <p>Same-scene views</p>
+            <div>
+              <img src="assets/reference-1.webp" alt="Retail display from a nearby viewpoint" width="320" height="178">
+              <img src="assets/reference-2.webp" alt="Retail display seen from farther back" width="320" height="178">
+              <img src="assets/reference-3.webp" alt="Another viewpoint of the retail scene" width="320" height="178">
+              <img src="assets/reference-4.webp" alt="An oblique viewpoint of the retail scene" width="320" height="178">
+            </div>
+          </aside>
+        </div>
+        <figcaption>Drag to compare a motion-blurred DL3DV input with the CoRest output. The thumbnails show other observations of the same scene.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section shell text-section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Multi-view image collections often contain both sharp and degraded observations of the same scene. Viewpoint changes, partial overlap, and varying image quality make it difficult to reuse details from other views. CoRest adapts a pretrained video generative model to restore degraded images from same-scene references. During training, a frozen VGGT encoder associates regions across views so the model can retrieve relevant appearance features. At inference, CoRest uses the learned adaptation and reference conditioning, then returns each restored view to the reference pool. Experiments on DL3DV, ScanNet++, and ETH3D show gains in perceptual image quality, depth consistency, and feature-matching support.</p>
+    </section>
+
+    <section class="section video-section" id="video" aria-labelledby="video-title">
+      <div class="shell">
+        <h2 id="video-title">Video</h2>
+        <video controls playsinline preload="metadata" aria-label="CoRest supplementary video">
+          <source src="assets/corest-video.mp4" type="video/mp4">
+          <a href="assets/corest-video.mp4">Open the CoRest video</a>
+        </video>
+        <p class="video-link"><a href="assets/corest-video.mp4" download>Download video <span aria-hidden="true">↓</span></a></p>
+      </div>
+    </section>
+
+    <section class="section shell" id="method" aria-labelledby="method-title">
+      <div class="section-intro">
+        <h2 id="method-title">Method</h2>
+        <p>CoRest learns to use cross-view evidence during training and restores a scene one target at a time during inference.</p>
+      </div>
+      <figure class="paper-figure">
+        <a href="assets/method.jpg" aria-label="Open a larger view of the method diagram">
+          <img src="assets/method.jpg" width="2000" height="964" loading="lazy" alt="CoRest pipeline diagram showing VACE reference conditioning, VGGT-guided retrieval during training, and sequential inference">
+        </a>
+      </figure>
+      <div class="method-grid">
+        <article>
+          <h3>Condition on same-scene views</h3>
+          <p>Four same-scene references and a degraded target condition a Wan 2.1 model through VACE. A mask identifies the target view, and LoRA adapts the pretrained model for restoration.</p>
+        </article>
+        <article>
+          <h3>Learn with geometric guidance</h3>
+          <p>Frozen VGGT descriptors retrieve the four most similar reference tokens for each target token. CoRest aggregates their VACE appearance features and uses confidence and diffusion timestep to weight the correction.</p>
+        </article>
+        <article>
+          <h3>Restore and reuse</h3>
+          <p>At inference, OmniGlue ranks candidate references by match support. CoRest restores each target with the trained LoRA and VACE conditioning, then adds the output back to the reference pool. VGGT retrieval runs only during training.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section result-section" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-intro">
+          <h2 id="results-title">Restoration results</h2>
+          <p>Compare identical crops from the paper’s motion-blur benchmark at 50% degraded views.</p>
+        </div>
+        <div class="result-card">
+          <div class="controls">
+            <label>Dataset
+              <select id="gallery-dataset">
+                <option value="dl3dv-sub">DL3DV</option>
+                <option value="scannetpp">ScanNet++</option>
+                <option value="eth3d">ETH3D</option>
+              </select>
+            </label>
+            <label>Scene
+              <select id="gallery-scene">
+                <option value="dl3dv-sub-3">Retail shelves and product packaging</option>
+              </select>
+            </label>
+            <label>Compare CoRest with
+              <select id="gallery-method">
+                <option value="input">Degraded input</option>
+                <option value="moce">MoCE-IR</option>
+                <option value="sir">SIR-Diff*</option>
+                <option value="gard">GARD</option>
+                <option value="gt">Ground truth</option>
+              </select>
+            </label>
+          </div>
+          <div class="comparison gallery-comparison" data-comparison>
+            <img id="gallery-restored" src="assets/dl3dv-sub-3-corest.webp" alt="Retail shelves and product packaging restored by CoRest" width="336" height="224" loading="lazy">
+            <img id="gallery-before" class="before" src="assets/dl3dv-sub-3-input.webp" alt="Retail shelves and product packaging, degraded input" width="336" height="224" loading="lazy">
+            <span class="image-tag before-tag" id="gallery-label">Degraded input</span>
+            <span class="image-tag after-tag">CoRest</span>
+            <span class="divider" aria-hidden="true"><span>‹ &nbsp;›</span></span>
+            <input type="range" min="0" max="100" value="48" aria-label="Amount of the comparison image to reveal">
+          </div>
+          <p class="note">* SIR-Diff reproduction. Drag the divider or use the arrow keys to reveal either image.</p>
+        </div>
+
+        <div class="section-intro quantitative">
+          <h3>Motion-blur benchmark</h3>
+          <p>CoRest leads on DreamSim and MUSIQ across all nine dataset and fraction combinations. It also leads on LPIPS across all fractions on DL3DV and ETH3D.</p>
+        </div>
+        <div class="result-card table-card">
+          <div class="controls">
+            <label>Dataset
+              <select id="metric-dataset">
+                <option value="0">DL3DV</option>
+                <option value="1">ScanNet++</option>
+                <option value="2">ETH3D</option>
+              </select>
+            </label>
+            <label>Degraded views
+              <select id="metric-fraction">
+                <option value="25">25%</option>
+                <option value="50" selected>50%</option>
+                <option value="75">75%</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Motion-blur benchmark scores">
+            <table>
+              <caption id="metric-caption">DL3DV · 50% degraded views</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↑</th><th scope="col">NIQE ↓</th><th scope="col">MUSIQ ↑</th></tr></thead>
+              <tbody id="metric-body">
+                <tr><th scope="row">Degraded input</th><td>0.546</td><td>67.56</td><td>6.054</td><td>18.72</td></tr>
+                <tr><th scope="row">NAFNet</th><td>0.505</td><td>72.14</td><td>5.468</td><td>26.71</td></tr>
+                <tr><th scope="row">MoCE-IR</th><td>0.511</td><td>71.66</td><td>5.628</td><td>24.42</td></tr>
+                <tr><th scope="row">R2R</th><td>0.513</td><td>73.28</td><td>5.689</td><td>24.49</td></tr>
+                <tr><th scope="row">VRT</th><td>0.532</td><td>71.24</td><td>5.143</td><td>23.07</td></tr>
+                <tr><th scope="row">BSSTNet</th><td>0.525</td><td>73.54</td><td>5.238</td><td>23.77</td></tr>
+                <tr><th scope="row">SIR-Diff*</th><td>0.519</td><td>75.08</td><td>6.589</td><td>25.51</td></tr>
+                <tr><th scope="row">GARD</th><td>0.486</td><td>84.22</td><td>3.237</td><td>56.87</td></tr>
+                <tr class="corest-row"><th scope="row">CoRest</th><td>0.369</td><td>94.53</td><td>3.177</td><td>71.20</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Scores average the fixed degraded targets. The percentage is the share of scene views with motion blur. DreamSim is 100 × (1 − distance).</p>
+        </div>
+        <noscript><p class="note">The default comparison and benchmark are shown. See the paper for all conditions.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section shell" id="downstream" aria-labelledby="downstream-title">
+      <div class="section-intro">
+        <h2 id="downstream-title">Beyond restoration</h2>
+        <p>Restored views help downstream models estimate depth and find shared features across viewpoints.</p>
+        <p class="figure-scroll-hint">Scroll each figure sideways to see all methods.</p>
+      </div>
+      <div class="downstream-stack">
+        <article class="result-card downstream-card">
+          <h3>Depth consistency</h3>
+          <p>Depth Anything 3 predictions are compared with predictions from the clean scene after scale alignment.</p>
+          <dl>
+            <div><dt>DL3DV</dt><dd>0.122 <span>→</span> <strong>0.071</strong></dd></div>
+            <div><dt>ETH3D</dt><dd>0.114 <span>→</span> <strong>0.075</strong></dd></div>
+          </dl>
+          <p class="note">AbsRel ↓ · Degraded input to CoRest · 50% motion-blurred views</p>
+          <div class="downstream-examples">
+            <figure>
+              <figcaption id="depth-set-1">Depth comparison · DL3DV and ETH3D, set 1</figcaption>
+              <div class="figure-scroll" role="region" aria-labelledby="depth-set-1" tabindex="0">
+                <a href="assets/depth-comparison-1.jpg" aria-label="Open depth comparison set 1 at full resolution">
+                  <img src="assets/depth-comparison-1.jpg" width="2274" height="2400" loading="lazy" alt="Four targets from DL3DV and ETH3D with clean RGB images, clean-input depth, and DA3 depth predictions from degraded input, seven restoration baselines, and CoRest.">
+                </a>
+              </div>
+            </figure>
+            <figure>
+              <figcaption id="depth-set-2">Depth comparison · DL3DV and ETH3D, set 2</figcaption>
+              <div class="figure-scroll" role="region" aria-labelledby="depth-set-2" tabindex="0">
+                <a href="assets/depth-comparison-2.jpg" aria-label="Open depth comparison set 2 at full resolution">
+                  <img src="assets/depth-comparison-2.jpg" width="2274" height="2400" loading="lazy" alt="Four additional DL3DV and ETH3D targets, with per-target AbsRel reported for the degraded input and each restoration method.">
+                </a>
+              </div>
+            </figure>
+            <p class="note">Depth maps for each target share a color scale. The clean-input map is a DA3 prediction. * SIR-Diff reproduction.</p>
+          </div>
+        </article>
+        <article class="result-card downstream-card">
+          <h3>Feature matching</h3>
+          <p>OmniGlue returns more correspondences on fixed pairs of restored targets.</p>
+          <dl>
+            <div><dt>DL3DV</dt><dd>59.38 <span>→</span> <strong>262.2</strong></dd></div>
+            <div><dt>ETH3D</dt><dd>24.86 <span>→</span> <strong>131.7</strong></dd></div>
+          </dl>
+          <p class="note">Mean native match count ↑ · Degraded input to CoRest · 50% motion-blurred views</p>
+          <div class="downstream-examples">
+            <figure>
+              <figcaption id="matching-dl3dv-title">DL3DV · Indoor scene</figcaption>
+              <div class="figure-scroll" role="region" aria-labelledby="matching-dl3dv-title" tabindex="0">
+                <a href="assets/matching-comparison-dl3dv.jpg" aria-label="Open the DL3DV feature comparison at full resolution">
+                  <img src="assets/matching-comparison-dl3dv.jpg" width="2400" height="2400" loading="lazy" alt="OmniGlue correspondences for the same DL3DV pair across methods. Degraded input has 170 matches, GARD has 415, CoRest has 848, and clean input has 902.">
+                </a>
+              </div>
+            </figure>
+            <figure>
+              <figcaption id="matching-eth3d-title">ETH3D · Wooden corridor</figcaption>
+              <div class="figure-scroll" role="region" aria-labelledby="matching-eth3d-title" tabindex="0">
+                <a href="assets/matching-comparison-eth3d.jpg" aria-label="Open the ETH3D feature comparison at full resolution">
+                  <img src="assets/matching-comparison-eth3d.jpg" width="2400" height="2400" loading="lazy" alt="OmniGlue correspondences for the same ETH3D pair across methods. Degraded input has 44 matches, GARD has 172, CoRest has 289, and clean input has 305.">
+                </a>
+              </div>
+            </figure>
+            <p class="note">Counts are for the pictured pairs at OmniGlue’s native threshold. Line colors indicate match locations. * SIR-Diff reproduction.</p>
+          </div>
+        </article>
+      </div>
+      <section class="nvs" aria-labelledby="nvs-title">
+        <h3 id="nvs-title">Novel-view synthesis on DL3DV</h3>
+        <p>Depth Anything 3 renders held-out views from context images affected by motion blur, exposure changes, or both. At 50% degraded context views, CoRest improves held-out PSNR from 17.83 to 19.08 dB and reduces LPIPS from 0.344 to 0.321 compared with the degraded context.</p>
+        <figure class="paper-figure">
+          <a href="assets/novel-views.jpg" aria-label="Open the full novel-view synthesis comparison">
+            <img src="assets/novel-views.jpg" alt="Eight held-out DL3DV views comparing renders from clean, degraded, and restored contexts with the held-out photograph" width="2000" height="1723" loading="lazy">
+          </a>
+        </figure>
+      </section>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>CoRest</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

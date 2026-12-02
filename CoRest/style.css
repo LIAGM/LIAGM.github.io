@@ -130,6 +130,7 @@ tbody th { font-weight: 550; }
 .downstream-examples .note { margin-top: 0; }
 .nvs { margin-top: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 14px; }
 .nvs p, .nvs figure { margin-top: .9rem; }
+.bibtex-code { max-width: 100%; overflow-x: auto; padding: 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: #edf1e9; font-size: .85rem; line-height: 1.7; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block: 1.4rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 .footer a { text-decoration: none; }
 
